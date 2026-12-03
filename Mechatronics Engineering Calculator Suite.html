@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechatronics Engineering Calculator Suite</title>
+  <!-- Load Inter and JetBrains Mono fonts for clean engineering typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            slateSurface: '#0b1120',
+            navyCard: '#111827',
+            navyElevated: '#1e293b',
+            electricCyan: '#38bdf8',
+            emeraldAccent: '#34d399',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Tabular numeric alignment across engineering readouts and inputs */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Clean print / PDF report styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-badge {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slateSurface text-slate-100 font-sans antialiased min-h-screen selection:bg-sky-400/25 selection:text-sky-200">
+  <!-- Application Shell -->
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Header & Actions -->
+    <header class="sticky top-0 z-30 bg-slateSurface/95 backdrop-blur-md border-b border-navyElevated no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <!-- Inline SVG Mechatronics Emblem -->
+            <div class="w-11 h-11 rounded-2xl bg-navyCard border border-sky-400/30 flex items-center justify-center shrink-0 shadow-lg shadow-black/30">
+              <svg class="w-6 h-6 text-electricCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white">
+                  Mechatronics Engineering Calculator Suite
+                </h1>
+                <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-sky-400/10 text-electricCyan border border-sky-400/25">
+                  3 Core Calculators
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                Live electromechanical motor drive, gear train output, and voltage divider calculations with PDF reporting.
+              </p>
+            </div>
+          </div>
+
+          <!-- Header Actions -->
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <button
+              id="resetDefaultsBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-navyCard hover:bg-navyElevated text-slate-200 border border-navyElevated hover:border-sky-400/40 transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-electricCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+              <span>Reset Defaults</span>
+            </button>
+
+            <button
+              id="exportPdfBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-electricCyan hover:bg-sky-300 text-slate-950 shadow-lg shadow-sky-500/20 transition flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>Export PDF Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Navigation -->
+        <nav aria-label="Calculator navigation" class="mt-4 pt-3 border-t border-navyElevated/80 flex items-center gap-2 overflow-x-auto pb-1">
+          <a href="#calc-motor" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-navyCard hover:bg-navyElevated text-slate-300 hover:text-electricCyan border border-navyElevated transition whitespace-nowrap">
+            1. Motor Torque &amp; Power
+          </a>
+          <a href="#calc-gear" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-navyCard hover:bg-navyElevated text-slate-300 hover:text-electricCyan border border-navyElevated transition whitespace-nowrap">
+            2. Gear Ratio &amp; Output
+          </a>
+          <a href="#calc-divider" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-navyCard hover:bg-navyElevated text-slate-300 hover:text-electricCyan border border-navyElevated transition whitespace-nowrap">
+            3. Voltage Divider
+          </a>
+          <a href="#summary-section" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-navyCard hover:bg-navyElevated text-slate-300 hover:text-emeraldAccent border border-navyElevated transition whitespace-nowrap">
+            4. Consolidated Summary
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Non-blocking Status Toast / Banner -->
+    <div id="statusBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 no-print" role="status" aria-live="polite">
+      <div id="statusBannerInner" class="rounded-xl px-4 py-3 text-xs sm:text-sm flex items-center justify-between gap-3 border bg-navyCard border-sky-400/40 text-sky-200">
+        <span id="statusBannerText"></span>
+        <button id="dismissStatusBtn" type="button" class="text-xs text-slate-300 hover:text-white underline cursor-pointer">
+          Dismiss
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+      <!-- Print-only Header -->
+      <div class="hidden print-only border-b-2 border-slate-800 pb-4 mb-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Mechatronics Engineering Calculator Report</h1>
+            <p class="text-sm text-slate-600 mt-1">Motor Torque &amp; Power • Gear Ratio &amp; Output • Voltage Divider</p>
+          </div>
+          <div class="text-right text-xs text-slate-600">
+            <div>Generated On:</div>
+            <div id="printTimestamp" class="font-mono font-semibold text-slate-900 mt-0.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- CALCULATOR 1: MOTOR TORQUE & POWER                                    -->
+      <!-- ===================================================================== -->
+      <section id="calc-motor" class="bg-navyCard border border-navyElevated rounded-2xl shadow-xl shadow-black/25 overflow-hidden print-card">
+        <div class="px-5 sm:px-7 py-4 bg-navyElevated/60 border-b border-navyElevated flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-400/30 text-electricCyan font-mono text-sm font-bold flex items-center justify-center">
+              01
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-white">Calculator 1: Motor Torque &amp; Power</h2>
+              <p class="text-xs text-slate-400 print-muted">
+                Computes electrical input power (P_in), mechanical output power (P_out), angular velocity (ω), and shaft torque.
+              </p>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-electricCyan bg-slateSurface px-3 py-1.5 rounded-lg border border-navyElevated self-start sm:self-auto print-badge">
+            Torque = P_out / ω
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Inputs -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="motorVoltageInput" class="text-xs font-medium text-slate-300">
+                    Voltage, V
+                  </label>
+                  <select id="motorVoltageUnit" aria-label="Voltage unit" class="bg-slateSurface border border-navyElevated rounded-lg px-2 py-0.5 text-xs font-mono text-electricCyan focus:outline-none focus:border-sky-400 cursor-pointer no-print">
+                    <option value="1" selected>V</option>
+                    <option value="0.001">mV</option>
+                    <option value="1000">kV</option>
+                  </select>
+                </div>
+                <input
+                  id="motorVoltageInput"
+                  type="number"
+                  step="any"
+                  value="12"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="motorVoltageError" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="motorCurrentInput" class="text-xs font-medium text-slate-300">
+                    Current, I
+                  </label>
+                  <select id="motorCurrentUnit" aria-label="Current unit" class="bg-slateSurface border border-navyElevated rounded-lg px-2 py-0.5 text-xs font-mono text-electricCyan focus:outline-none focus:border-sky-400 cursor-pointer no-print">
+                    <option value="1" selected>A</option>
+                    <option value="0.001">mA</option>
+                  </select>
+                </div>
+                <input
+                  id="motorCurrentInput"
+                  type="number"
+                  step="any"
+                  value="4.5"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="motorCurrentError" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="motorRpmInput" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  Rotational Speed <span class="text-electricCyan font-mono">(RPM)</span>
+                </label>
+                <input
+                  id="motorRpmInput"
+                  type="number"
+                  step="any"
+                  value="1500"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="motorRpmError" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+
+              <div>
+                <label for="motorEfficiencyInput" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  Efficiency, η <span class="text-emeraldAccent font-mono">(%)</span>
+                </label>
+                <input
+                  id="motorEfficiencyInput"
+                  type="number"
+                  step="any"
+                  value="85"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="motorEfficiencyError" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs & Step-by-Step Formula Breakdown -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="rounded-xl bg-slateSurface border border-sky-400/30 p-4 print-card">
+                <div class="text-xs font-medium text-electricCyan uppercase tracking-wider">Mechanical Output (P_out)</div>
+                <div id="motorPoutDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                  45.90 W
+                </div>
+                <div id="motorOmegaDisplay" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  ω = 157.08 rad/s
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slateSurface border border-emeraldAccent/35 p-4 print-card">
+                <div class="text-xs font-medium text-emeraldAccent uppercase tracking-wider">Shaft Torque</div>
+                <div id="motorTorqueDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                  0.2922 N·m
+                </div>
+                <div id="motorTorqueUnitSub" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  0.2922 N·m
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slateSurface border border-navyElevated p-4 print-card">
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider print-muted">Electrical Input (P_in)</div>
+                <div id="motorPinDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-slate-100">
+                  54.00 W
+                </div>
+                <div id="motorLossDisplay" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  Losses: 8.10 W
+                </div>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Breakdown -->
+            <div class="rounded-xl bg-slateSurface/80 border border-navyElevated p-4 print-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 print-muted">Step-by-Step Formula Breakdown</span>
+                <span class="text-[11px] font-mono text-electricCyan">SI Units</span>
+              </div>
+              <div id="motorSteps" class="text-xs font-mono text-slate-300 space-y-1 leading-relaxed tabular-nums print-muted"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- CALCULATOR 2: GEAR RATIO & OUTPUT                                     -->
+      <!-- ===================================================================== -->
+      <section id="calc-gear" class="bg-navyCard border border-navyElevated rounded-2xl shadow-xl shadow-black/25 overflow-hidden print-card">
+        <div class="px-5 sm:px-7 py-4 bg-navyElevated/60 border-b border-navyElevated flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-400/30 text-electricCyan font-mono text-sm font-bold flex items-center justify-center">
+              02
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-white">Calculator 2: Gear Ratio &amp; Output</h2>
+              <p class="text-xs text-slate-400 print-muted">
+                Calculates gear ratio (GR = N₂/N₁), output speed (RPM_out), ideal torque, and practical torque at 92% mesh efficiency.
+              </p>
+            </div>
+          </div>
+
+          <div id="gearTradeoffBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30 self-start sm:self-auto print-badge">
+            <span class="w-2 h-2 rounded-full bg-emeraldAccent"></span>
+            <span>Torque Multiplication / Speed Reduction</span>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Inputs -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="gearN1Input" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  Driving Gear Teeth, N₁ <span class="text-electricCyan font-mono">(teeth)</span>
+                </label>
+                <input
+                  id="gearN1Input"
+                  type="number"
+                  step="1"
+                  min="1"
+                  value="18"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="gearN1Error" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+
+              <div>
+                <label for="gearN2Input" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  Driven Gear Teeth, N₂ <span class="text-electricCyan font-mono">(teeth)</span>
+                </label>
+                <input
+                  id="gearN2Input"
+                  type="number"
+                  step="1"
+                  min="1"
+                  value="54"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="gearN2Error" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="gearTinInput" class="text-xs font-medium text-slate-300">
+                    Input Torque, T_in
+                  </label>
+                  <select id="gearTorqueUnit" aria-label="Torque unit" class="bg-slateSurface border border-navyElevated rounded-lg px-2 py-0.5 text-xs font-mono text-emeraldAccent focus:outline-none focus:border-sky-400 cursor-pointer no-print">
+                    <option value="Nm" selected>N·m</option>
+                    <option value="mNm">mN·m</option>
+                    <option value="kgcm">kgf·cm</option>
+                  </select>
+                </div>
+                <input
+                  id="gearTinInput"
+                  type="number"
+                  step="any"
+                  value="1.2"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="gearTinError" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+
+              <div>
+                <label for="gearRpmInInput" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  Input Speed <span class="text-electricCyan font-mono">(RPM_in)</span>
+                </label>
+                <input
+                  id="gearRpmInInput"
+                  type="number"
+                  step="any"
+                  value="1500"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="gearRpmInError" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+            </div>
+
+            <!-- Speed vs. Torque Trade-off Explanation -->
+            <div class="rounded-xl bg-slateSurface/70 border border-navyElevated p-3.5 text-xs text-slate-300 leading-relaxed print-card">
+              <div class="font-semibold text-electricCyan mb-1">Speed vs. Torque Trade-Off</div>
+              <p id="gearTradeoffText" class="text-slate-400 print-muted"></p>
+            </div>
+          </div>
+
+          <!-- Outputs & Step-by-Step Formula Breakdown -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="rounded-xl bg-slateSurface border border-sky-400/30 p-4 print-card">
+                <div class="text-xs font-medium text-electricCyan uppercase tracking-wider">Gear Ratio</div>
+                <div id="gearRatioDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                  3.00:1
+                </div>
+                <div id="gearRatioSub" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  N₂ / N₁ = 54 / 18
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slateSurface border border-navyElevated p-4 print-card">
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider print-muted">Output Speed</div>
+                <div id="gearRpmOutDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                  500.0 RPM
+                </div>
+                <div id="gearOmegaOutDisplay" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  ω_out = 52.36 rad/s
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slateSurface border border-emeraldAccent/35 p-4 print-card">
+                <div class="text-xs font-medium text-emeraldAccent uppercase tracking-wider">Output Torque (92% η)</div>
+                <div id="gearTorqueOutDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                  3.312 N·m
+                </div>
+                <div id="gearTorqueIdealDisplay" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  Ideal: 3.600 N·m
+                </div>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Breakdown -->
+            <div class="rounded-xl bg-slateSurface/80 border border-navyElevated p-4 print-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 print-muted">Step-by-Step Formula Breakdown</span>
+                <span class="text-[11px] font-mono text-emeraldAccent">η_mesh = 92%</span>
+              </div>
+              <div id="gearSteps" class="text-xs font-mono text-slate-300 space-y-1 leading-relaxed tabular-nums print-muted"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- CALCULATOR 3: VOLTAGE DIVIDER                                         -->
+      <!-- ===================================================================== -->
+      <section id="calc-divider" class="bg-navyCard border border-navyElevated rounded-2xl shadow-xl shadow-black/25 overflow-hidden print-card">
+        <div class="px-5 sm:px-7 py-4 bg-navyElevated/60 border-b border-navyElevated flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-sky-400/15 border border-sky-400/30 text-electricCyan font-mono text-sm font-bold flex items-center justify-center">
+              03
+            </span>
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-white">Calculator 3: Voltage Divider</h2>
+              <p class="text-xs text-slate-400 print-muted">
+                Calculates divided output voltage (V_out), divider current (I_div), and total equivalent resistance (R_eq).
+              </p>
+            </div>
+          </div>
+
+          <span class="text-xs font-mono text-electricCyan bg-slateSurface px-3 py-1.5 rounded-lg border border-navyElevated self-start sm:self-auto print-badge">
+            V_out = V_in × [R₂ / (R₁ + R₂)]
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Inputs -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="dividerVinInput" class="text-xs font-medium text-slate-300">
+                    Input Voltage, V_in
+                  </label>
+                  <select id="dividerVoltageUnit" aria-label="Divider voltage unit" class="bg-slateSurface border border-navyElevated rounded-lg px-2 py-0.5 text-xs font-mono text-electricCyan focus:outline-none focus:border-sky-400 cursor-pointer no-print">
+                    <option value="1" selected>V</option>
+                    <option value="0.001">mV</option>
+                  </select>
+                </div>
+                <input
+                  id="dividerVinInput"
+                  type="number"
+                  step="any"
+                  value="5.0"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="dividerVinError" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="dividerR1Input" class="text-xs font-medium text-slate-300">
+                    Resistor R₁
+                  </label>
+                  <select id="dividerResistorUnit" aria-label="Resistor unit" class="bg-slateSurface border border-navyElevated rounded-lg px-2 py-0.5 text-xs font-mono text-emeraldAccent focus:outline-none focus:border-sky-400 cursor-pointer no-print">
+                    <option value="1" selected>Ω</option>
+                    <option value="1000">kΩ</option>
+                    <option value="1000000">MΩ</option>
+                  </select>
+                </div>
+                <input
+                  id="dividerR1Input"
+                  type="number"
+                  step="any"
+                  value="10000"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="dividerR1Error" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+
+              <div>
+                <label for="dividerR2Input" class="block text-xs font-medium text-slate-300 mb-1.5">
+                  Resistor R₂ <span id="dividerR2UnitLabel" class="text-emeraldAccent font-mono">(Ω)</span>
+                </label>
+                <input
+                  id="dividerR2Input"
+                  type="number"
+                  step="any"
+                  value="20000"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slateSurface border border-navyElevated focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm font-mono tabular-nums text-white transition"
+                />
+                <p id="dividerR2Error" class="hidden mt-1 text-xs text-rose-400"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs & Step-by-Step Formula Breakdown -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="rounded-xl bg-slateSurface border border-sky-400/30 p-4 print-card">
+                <div class="text-xs font-medium text-electricCyan uppercase tracking-wider">Output Voltage (V_out)</div>
+                <div id="dividerVoutDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                  3.333 V
+                </div>
+                <div id="dividerRatioDisplay" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  Gain: 0.6667 (66.67%)
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slateSurface border border-emeraldAccent/35 p-4 print-card">
+                <div class="text-xs font-medium text-emeraldAccent uppercase tracking-wider">Divider Current (I_div)</div>
+                <div id="dividerCurrentMaDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                  0.1667 mA
+                </div>
+                <div id="dividerCurrentADisplay" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  0.000167 A
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slateSurface border border-navyElevated p-4 print-card">
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider print-muted">Equivalent Resistance</div>
+                <div id="dividerReqDisplay" class="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-slate-100">
+                  30000 Ω
+                </div>
+                <div id="dividerReqFormattedDisplay" class="mt-1 text-xs text-slate-400 font-mono tabular-nums print-muted">
+                  30.000 kΩ
+                </div>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Breakdown -->
+            <div class="rounded-xl bg-slateSurface/80 border border-navyElevated p-4 print-card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 print-muted">Step-by-Step Formula Breakdown</span>
+                <span class="text-[11px] font-mono text-electricCyan">Ohm's Law</span>
+              </div>
+              <div id="dividerSteps" class="text-xs font-mono text-slate-300 space-y-1 leading-relaxed tabular-nums print-muted"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- CONSOLIDATED ENGINEERING REPORT SUMMARY TABLE                         -->
+      <!-- ===================================================================== -->
+      <section id="summary-section" class="bg-navyCard border border-navyElevated rounded-2xl p-5 sm:p-7 shadow-xl shadow-black/25 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-navyElevated">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-white">Engineering Report Summary</h2>
+            <p class="text-xs text-slate-400 print-muted">
+              Consolidated overview of live outputs across all three calculators, ready for PDF report export.
+            </p>
+          </div>
+          <div class="text-xs font-mono text-slate-400 print-muted">
+            Updated: <span id="liveSummaryTimestamp" class="text-emeraldAccent">--</span>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-navyElevated text-slate-400 print-muted">
+                <th class="py-3 pr-4 font-semibold">Calculator</th>
+                <th class="py-3 px-4 font-semibold">Inputs</th>
+                <th class="py-3 px-4 font-semibold">Key Outputs</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-navyElevated/80 font-mono text-xs">
+              <tr>
+                <td class="py-3.5 pr-4 font-sans font-semibold text-white">1. Motor Torque &amp; Power</td>
+                <td id="summaryMotorIn" class="py-3.5 px-4 text-slate-300 tabular-nums print-muted">V = 12 V, I = 4.5 A, RPM = 1500, η = 85%</td>
+                <td id="summaryMotorOut" class="py-3.5 px-4 text-electricCyan font-semibold tabular-nums">P_in = 54.00 W • P_out = 45.90 W • Torque = 0.2922 N·m</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-sans font-semibold text-white">2. Gear Ratio &amp; Output</td>
+                <td id="summaryGearIn" class="py-3.5 px-4 text-slate-300 tabular-nums print-muted">N₁ = 18, N₂ = 54, T_in = 1.2 N·m, RPM_in = 1500</td>
+                <td id="summaryGearOut" class="py-3.5 px-4 text-emeraldAccent font-semibold tabular-nums">GR = 3.00:1 • RPM_out = 500.0 • T_out = 3.312 N·m</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-sans font-semibold text-white">3. Voltage Divider</td>
+                <td id="summaryDividerIn" class="py-3.5 px-4 text-slate-300 tabular-nums print-muted">V_in = 5.0 V, R₁ = 10000 Ω, R₂ = 20000 Ω</td>
+                <td id="summaryDividerOut" class="py-3.5 px-4 text-electricCyan font-semibold tabular-nums">V_out = 3.333 V • I_div = 0.1667 mA • R_eq = 30000 Ω</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-navyElevated/80 py-5 px-4 sm:px-6 lg:px-8 text-xs text-slate-500 no-print">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Mechatronics Engineering Calculator Suite • Instant client-side calculation.</span>
+        <span class="font-mono">W • N·m • rad/s • RPM • V • A • Ω</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live Calculation & Validation Engine -->
+  <script>
+    (function () {
+      'use strict';
+
+      const MESH_EFFICIENCY = 0.92; // 92% mechanical gear mesh efficiency
+
+      function parseFinite(rawValue) {
+        if (rawValue === null || rawValue === undefined || String(rawValue).trim() === '') {
+          return null;
+        }
+        const n = Number(rawValue);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function toggleFieldError(inputEl, errorEl, message) {
+        if (message) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+          inputEl.classList.remove('border-navyElevated');
+          inputEl.classList.add('border-rose-500');
+          return false;
+        }
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+        inputEl.classList.remove('border-rose-500');
+        inputEl.classList.add('border-navyElevated');
+        return true;
+      }
+
+      function showBanner(msg) {
+        const banner = document.getElementById('statusBanner');
+        const text = document.getElementById('statusBannerText');
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+      }
+
+      function refreshTimestamp() {
+        const stamp = new Date().toLocaleString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+        document.getElementById('liveSummaryTimestamp').textContent = stamp;
+        document.getElementById('printTimestamp').textContent = stamp;
+      }
+
+      function convertTorqueFromNm(torqueNm, unit) {
+        if (unit === 'mNm') return `${(torqueNm * 1000).toFixed(2)} mN·m`;
+        if (unit === 'kgcm') return `${(torqueNm / 0.0980665).toFixed(3)} kgf·cm`;
+        return `${torqueNm.toFixed(4)} N·m`;
+      }
+
+      // -----------------------------------------------------------------------
+      // CALCULATOR 1: MOTOR TORQUE & POWER
+      // -----------------------------------------------------------------------
+      function updateMotorCalculator() {
+        const vInput = document.getElementById('motorVoltageInput');
+        const iInput = document.getElementById('motorCurrentInput');
+        const rpmInput = document.getElementById('motorRpmInput');
+        const etaInput = document.getElementById('motorEfficiencyInput');
+
+        const vScale = Number(document.getElementById('motorVoltageUnit').value);
+        const iScale = Number(document.getElementById('motorCurrentUnit').value);
+
+        const vRaw = parseFinite(vInput.value);
+        const iRaw = parseFinite(iInput.value);
+        const rpm = parseFinite(rpmInput.value);
+        const eta = parseFinite(etaInput.value);
+
+        const vValid = vRaw !== null && !Number.isNaN(vRaw)
+          ? toggleFieldError(vInput, document.getElementById('motorVoltageError'), '')
+          : toggleFieldError(vInput, document.getElementById('motorVoltageError'), 'Enter a valid voltage.');
+
+        const iValid = iRaw !== null && !Number.isNaN(iRaw)
+          ? toggleFieldError(iInput, document.getElementById('motorCurrentError'), '')
+          : toggleFieldError(iInput, document.getElementById('motorCurrentError'), 'Enter a valid current.');
+
+        const rpmValid = rpm !== null && !Number.isNaN(rpm) && rpm > 0
+          ? toggleFieldError(rpmInput, document.getElementById('motorRpmError'), '')
+          : toggleFieldError(rpmInput, document.getElementById('motorRpmError'), 'RPM must be greater than 0.');
+
+        const etaValid = eta !== null && !Number.isNaN(eta) && eta >= 0 && eta <= 100
+          ? toggleFieldError(etaInput, document.getElementById('motorEfficiencyError'), '')
+          : toggleFieldError(etaInput, document.getElementById('motorEfficiencyError'), 'Efficiency η must be between 0% and 100%.');
+
+        const poutEl = document.getElementById('motorPoutDisplay');
+        const omegaEl = document.getElementById('motorOmegaDisplay');
+        const torqueEl = document.getElementById('motorTorqueDisplay');
+        const torqueSubEl = document.getElementById('motorTorqueUnitSub');
+        const pinEl = document.getElementById('motorPinDisplay');
+        const lossEl = document.getElementById('motorLossDisplay');
+        const stepsEl = document.getElementById('motorSteps');
+
+        if (!vValid || !iValid || !rpmValid || !etaValid) {
+          poutEl.textContent = '— W';
+          torqueEl.textContent = '— N·m';
+          pinEl.textContent = '— W';
+          stepsEl.textContent = 'Please fix the highlighted input error(s) in Calculator 1.';
+          document.getElementById('summaryMotorOut').textContent = 'Invalid input';
+          return;
+        }
+
+        const vVolts = vRaw * vScale;
+        const iAmps = iRaw * iScale;
+
+        // P_in = V * I (W)
+        const pIn = vVolts * iAmps;
+        // P_out = P_in * (eta / 100) (W)
+        const pOut = pIn * (eta / 100);
+        // omega = (2 * pi * RPM) / 60 (rad/s)
+        const omega = (2 * Math.PI * rpm) / 60;
+        // Torque = P_out / omega (N*m)
+        const torque = pOut / omega;
+        const losses = pIn - pOut;
+
+        poutEl.textContent = `${pOut.toFixed(2)} W`;
+        omegaEl.textContent = `ω = ${omega.toFixed(2)} rad/s`;
+        torqueEl.textContent = `${torque.toFixed(4)} N·m`;
+        torqueSubEl.textContent = `${(torque * 1000).toFixed(2)} mN·m`;
+        pinEl.textContent = `${pIn.toFixed(2)} W`;
+        lossEl.textContent = `Losses: ${losses.toFixed(2)} W`;
+
+        stepsEl.innerHTML = [
+          `1. P_in = V × I = ${vVolts.toFixed(3)} V × ${iAmps.toFixed(4)} A = <strong>${pIn.toFixed(2)} W</strong>`,
+          `2. P_out = P_in × (η / 100) = ${pIn.toFixed(2)} × (${eta} / 100) = <strong>${pOut.toFixed(2)} W</strong>`,
+          `3. ω = (2π × RPM) / 60 = (2π × ${rpm}) / 60 = <strong>${omega.toFixed(4)} rad/s</strong>`,
+          `4. Torque = P_out / ω = ${pOut.toFixed(2)} / ${omega.toFixed(4)} = <strong>${torque.toFixed(4)} N·m</strong>`
+        ].join('<br>');
+
+        document.getElementById('summaryMotorIn').textContent =
+          `V = ${vVolts.toFixed(2)} V, I = ${iAmps.toFixed(3)} A, RPM = ${rpm}, η = ${eta}%`;
+        document.getElementById('summaryMotorOut').textContent =
+          `P_in = ${pIn.toFixed(2)} W • P_out = ${pOut.toFixed(2)} W • Torque = ${torque.toFixed(4)} N·m`;
+      }
+
+      // -----------------------------------------------------------------------
+      // CALCULATOR 2: GEAR RATIO & OUTPUT
+      // -----------------------------------------------------------------------
+      function updateGearCalculator() {
+        const n1Input = document.getElementById('gearN1Input');
+        const n2Input = document.getElementById('gearN2Input');
+        const tinInput = document.getElementById('gearTinInput');
+        const rpmInInput = document.getElementById('gearRpmInInput');
+        const torqueUnit = document.getElementById('gearTorqueUnit').value;
+
+        const n1 = parseFinite(n1Input.value);
+        const n2 = parseFinite(n2Input.value);
+        const tIn = parseFinite(tinInput.value);
+        const rpmIn = parseFinite(rpmInInput.value);
+
+        const n1Valid = n1 !== null && !Number.isNaN(n1) && n1 > 0
+          ? toggleFieldError(n1Input, document.getElementById('gearN1Error'), '')
+          : toggleFieldError(n1Input, document.getElementById('gearN1Error'), 'Driving teeth N₁ must be > 0.');
+
+        const n2Valid = n2 !== null && !Number.isNaN(n2) && n2 > 0
+          ? toggleFieldError(n2Input, document.getElementById('gearN2Error'), '')
+          : toggleFieldError(n2Input, document.getElementById('gearN2Error'), 'Driven teeth N₂ must be > 0.');
+
+        const tinValid = tIn !== null && !Number.isNaN(tIn)
+          ? toggleFieldError(tinInput, document.getElementById('gearTinError'), '')
+          : toggleFieldError(tinInput, document.getElementById('gearTinError'), 'Enter a valid input torque.');
+
+        const rpmInValid = rpmIn !== null && !Number.isNaN(rpmIn)
+          ? toggleFieldError(rpmInInput, document.getElementById('gearRpmInError'), '')
+          : toggleFieldError(rpmInInput, document.getElementById('gearRpmInError'), 'Enter a valid input speed.');
+
+        const ratioEl = document.getElementById('gearRatioDisplay');
+        const ratioSubEl = document.getElementById('gearRatioSub');
+        const rpmOutEl = document.getElementById('gearRpmOutDisplay');
+        const omegaOutEl = document.getElementById('gearOmegaOutDisplay');
+        const torqueOutEl = document.getElementById('gearTorqueOutDisplay');
+        const torqueIdealEl = document.getElementById('gearTorqueIdealDisplay');
+        const badgeEl = document.getElementById('gearTradeoffBadge');
+        const tradeoffTextEl = document.getElementById('gearTradeoffText');
+        const stepsEl = document.getElementById('gearSteps');
+
+        if (!n1Valid || !n2Valid || !tinValid || !rpmInValid) {
+          ratioEl.textContent = '— : 1';
+          rpmOutEl.textContent = '— RPM';
+          torqueOutEl.textContent = '— N·m';
+          stepsEl.textContent = 'Please fix the highlighted input error(s) in Calculator 2.';
+          document.getElementById('summaryGearOut').textContent = 'Invalid input';
+          return;
+        }
+
+        // GR = N2 / N1
+        const gr = n2 / n1;
+        // RPM_out = RPM_in / GR
+        const rpmOut = rpmIn / gr;
+        const omegaOut = (2 * Math.PI * rpmOut) / 60;
+        // Ideal Output Torque: T_out_ideal = T_in * GR
+        const tOutIdeal = tIn * gr;
+        // Practical Output Torque (92% mechanical gear mesh efficiency)
+        const tOutPractical = tOutIdeal * MESH_EFFICIENCY;
+
+        ratioEl.textContent = `${gr.toFixed(2)}:1`;
+        ratioSubEl.textContent = `N₂ / N₁ = ${n2} / ${n1}`;
+        rpmOutEl.textContent = `${rpmOut.toFixed(1)} RPM`;
+        omegaOutEl.textContent = `ω_out = ${omegaOut.toFixed(2)} rad/s`;
+        torqueOutEl.textContent = convertTorqueFromNm(tOutPractical, torqueUnit);
+        torqueIdealEl.textContent = `Ideal: ${convertTorqueFromNm(tOutIdeal, torqueUnit)}`;
+
+        if (gr > 1.0001) {
+          badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30 self-start sm:self-auto print-badge';
+          badgeEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emeraldAccent"></span><span>Speed Reduction • Torque Multiplication</span>';
+          tradeoffTextEl.textContent =
+            `Because GR = ${gr.toFixed(2)}:1 (> 1), output rotational speed drops by a factor of ${gr.toFixed(2)} while shaft torque increases by ${gr.toFixed(2)}× ideally (and ${(gr * MESH_EFFICIENCY).toFixed(2)}× practically at 92% mesh efficiency).`;
+        } else if (gr < 0.9999) {
+          badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-400/15 text-electricCyan border border-sky-400/30 self-start sm:self-auto print-badge';
+          badgeEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-electricCyan"></span><span>Speed Increase • Torque Reduction</span>';
+          tradeoffTextEl.textContent =
+            `Because GR = ${gr.toFixed(2)}:1 (< 1), output speed increases above ${rpmIn} RPM, trading away output torque by the same ratio plus 8% mesh friction loss.`;
+        } else {
+          badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navyElevated text-slate-200 border border-slate-600 self-start sm:self-auto print-badge';
+          badgeEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-300"></span><span>1:1 Direct Coupling</span>';
+          tradeoffTextEl.textContent =
+            'With N₁ = N₂ (1.00:1), output speed matches input speed while practical output torque equals 92% of input torque due to gear mesh losses.';
+        }
+
+        stepsEl.innerHTML = [
+          `1. GR = N₂ / N₁ = ${n2} / ${n1} = <strong>${gr.toFixed(4)}:1</strong> (${gr.toFixed(2)}:1)`,
+          `2. RPM_out = RPM_in / GR = ${rpmIn} / ${gr.toFixed(4)} = <strong>${rpmOut.toFixed(2)} RPM</strong>`,
+          `3. T_out_ideal = T_in × GR = ${tIn} × ${gr.toFixed(4)} = <strong>${tOutIdeal.toFixed(4)} N·m</strong>`,
+          `4. T_out_practical = T_out_ideal × 0.92 = ${tOutIdeal.toFixed(4)} × 0.92 = <strong>${tOutPractical.toFixed(4)} N·m</strong>`
+        ].join('<br>');
+
+        document.getElementById('summaryGearIn').textContent =
+          `N₁ = ${n1}, N₂ = ${n2}, T_in = ${tIn} N·m, RPM_in = ${rpmIn}`;
+        document.getElementById('summaryGearOut').textContent =
+          `GR = ${gr.toFixed(2)}:1 • RPM_out = ${rpmOut.toFixed(1)} RPM • T_out = ${tOutPractical.toFixed(4)} N·m`;
+      }
+
+      // -----------------------------------------------------------------------
+      // CALCULATOR 3: VOLTAGE DIVIDER
+      // -----------------------------------------------------------------------
+      function updateDividerCalculator() {
+        const vinInput = document.getElementById('dividerVinInput');
+        const r1Input = document.getElementById('dividerR1Input');
+        const r2Input = document.getElementById('dividerR2Input');
+
+        const vScale = Number(document.getElementById('dividerVoltageUnit').value);
+        const rScale = Number(document.getElementById('dividerResistorUnit').value);
+        const rUnitLabel = rScale === 1000000 ? 'MΩ' : rScale === 1000 ? 'kΩ' : 'Ω';
+        document.getElementById('dividerR2UnitLabel').textContent = `(${rUnitLabel})`;
+
+        const vinRaw = parseFinite(vinInput.value);
+        const r1Raw = parseFinite(r1Input.value);
+        const r2Raw = parseFinite(r2Input.value);
+
+        const vinValid = vinRaw !== null && !Number.isNaN(vinRaw)
+          ? toggleFieldError(vinInput, document.getElementById('dividerVinError'), '')
+          : toggleFieldError(vinInput, document.getElementById('dividerVinError'), 'Enter a valid input voltage V_in.');
+
+        const r1Valid = r1Raw !== null && !Number.isNaN(r1Raw) && r1Raw >= 0
+          ? toggleFieldError(r1Input, document.getElementById('dividerR1Error'), '')
+          : toggleFieldError(r1Input, document.getElementById('dividerR1Error'), 'R₁ must be ≥ 0.');
+
+        const r2Valid = r2Raw !== null && !Number.isNaN(r2Raw) && r2Raw >= 0
+          ? toggleFieldError(r2Input, document.getElementById('dividerR2Error'), '')
+          : toggleFieldError(r2Input, document.getElementById('dividerR2Error'), 'R₂ must be ≥ 0.');
+
+        const voutEl = document.getElementById('dividerVoutDisplay');
+        const ratioEl = document.getElementById('dividerRatioDisplay');
+        const currentMaEl = document.getElementById('dividerCurrentMaDisplay');
+        const currentAEl = document.getElementById('dividerCurrentADisplay');
+        const reqEl = document.getElementById('dividerReqDisplay');
+        const reqFmtEl = document.getElementById('dividerReqFormattedDisplay');
+        const stepsEl = document.getElementById('dividerSteps');
+
+        if (!vinValid || !r1Valid || !r2Valid) {
+          voutEl.textContent = '— V';
+          currentMaEl.textContent = '— mA';
+          reqEl.textContent = '— Ω';
+          stepsEl.textContent = 'Please fix the highlighted input error(s) in Calculator 3.';
+          document.getElementById('summaryDividerOut').textContent = 'Invalid input';
+          return;
+        }
+
+        const vinVolts = vinRaw * vScale;
+        const r1Ohms = r1Raw * rScale;
+        const r2Ohms = r2Raw * rScale;
+
+        // R_eq = R1 + R2 (Ohms)
+        const rEq = r1Ohms + r2Ohms;
+
+        if (rEq <= 0) {
+          voutEl.textContent = '0.000 V';
+          currentMaEl.textContent = 'Short Circuit';
+          reqEl.textContent = '0 Ω';
+          stepsEl.textContent = 'R_eq = R₁ + R₂ = 0 Ω (short circuit across source).';
+          document.getElementById('summaryDividerOut').textContent = 'R_eq = 0 Ω';
+          return;
+        }
+
+        // V_out = V_in * (R2 / (R1 + R2)) (V)
+        const vOut = vinVolts * (r2Ohms / rEq);
+        // I_div = V_in / (R1 + R2) (A)
+        const iDivAmps = vinVolts / rEq;
+        const iDivMa = iDivAmps * 1000;
+        const gain = r2Ohms / rEq;
+
+        voutEl.textContent = `${vOut.toFixed(3)} V`;
+        ratioEl.textContent = `Ratio: ${gain.toFixed(4)} (${(gain * 100).toFixed(2)}%)`;
+        currentMaEl.textContent = `${iDivMa.toFixed(4)} mA`;
+        currentAEl.textContent = `${iDivAmps.toExponential(3)} A`;
+        reqEl.textContent = `${Number(rEq.toFixed(2))} Ω`;
+        reqFmtEl.textContent = `${(rEq / 1000).toFixed(3)} kΩ`;
+
+        stepsEl.innerHTML = [
+          `1. R_eq = R₁ + R₂ = ${r1Ohms} + ${r2Ohms} = <strong>${Number(rEq.toFixed(2))} Ω</strong>`,
+          `2. V_out = V_in × (R₂ / (R₁ + R₂)) = ${vinVolts} × (${r2Ohms} / ${Number(rEq.toFixed(2))}) = <strong>${vOut.toFixed(4)} V</strong>`,
+          `3. I_div = V_in / (R₁ + R₂) = ${vinVolts} / ${Number(rEq.toFixed(2))} = <strong>${iDivMa.toFixed(4)} mA</strong> (${iDivAmps.toFixed(6)} A)`
+        ].join('<br>');
+
+        document.getElementById('summaryDividerIn').textContent =
+          `V_in = ${vinVolts} V, R₁ = ${r1Ohms} Ω, R₂ = ${r2Ohms} Ω`;
+        document.getElementById('summaryDividerOut').textContent =
+          `V_out = ${vOut.toFixed(3)} V • I_div = ${iDivMa.toFixed(4)} mA • R_eq = ${Number(rEq.toFixed(2))} Ω`;
+      }
+
+      function recalculateAll() {
+        updateMotorCalculator();
+        updateGearCalculator();
+        updateDividerCalculator();
+        refreshTimestamp();
+      }
+
+      function resetDefaults() {
+        document.getElementById('motorVoltageUnit').value = '1';
+        document.getElementById('motorCurrentUnit').value = '1';
+        document.getElementById('motorVoltageInput').value = '12';
+        document.getElementById('motorCurrentInput').value = '4.5';
+        document.getElementById('motorRpmInput').value = '1500';
+        document.getElementById('motorEfficiencyInput').value = '85';
+
+        document.getElementById('gearN1Input').value = '18';
+        document.getElementById('gearN2Input').value = '54';
+        document.getElementById('gearTinInput').value = '1.2';
+        document.getElementById('gearRpmInInput').value = '1500';
+        document.getElementById('gearTorqueUnit').value = 'Nm';
+
+        document.getElementById('dividerVoltageUnit').value = '1';
+        document.getElementById('dividerResistorUnit').value = '1';
+        document.getElementById('dividerVinInput').value = '5.0';
+        document.getElementById('dividerR1Input').value = '10000';
+        document.getElementById('dividerR2Input').value = '20000';
+
+        recalculateAll();
+        showBanner('Reset all three calculators to their default engineering values.');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const watchedIds = [
+          'motorVoltageInput', 'motorCurrentInput', 'motorRpmInput', 'motorEfficiencyInput',
+          'motorVoltageUnit', 'motorCurrentUnit',
+          'gearN1Input', 'gearN2Input', 'gearTinInput', 'gearRpmInInput', 'gearTorqueUnit',
+          'dividerVinInput', 'dividerR1Input', 'dividerR2Input',
+          'dividerVoltageUnit', 'dividerResistorUnit'
+        ];
+
+        watchedIds.forEach((id) => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', recalculateAll);
+          el.addEventListener('change', recalculateAll);
+        });
+
+        document.getElementById('resetDefaultsBtn').addEventListener('click', resetDefaults);
+
+        document.getElementById('dismissStatusBtn').addEventListener('click', () => {
+          document.getElementById('statusBanner').classList.add('hidden');
+        });
+
+        document.getElementById('exportPdfBtn').addEventListener('click', () => {
+          recalculateAll();
+          showBanner('Updated report timestamp and opened print dialog to save as PDF.');
+          window.print();
+        });
+
+        recalculateAll();
+      });
+    })();
+  </script>
+</body>
+</html>
